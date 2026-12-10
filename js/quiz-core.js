@@ -30,23 +30,22 @@
     return unique(out);
   }
 
-  function levenshtein(a, b) {
-    if (a === b) return 0;
-    if (!a.length) return b.length;
-    if (!b.length) return a.length;
-    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) {
-      const cur = [i];
-      for (let j = 1; j <= b.length; j++) {
-        cur[j] = Math.min(
-          prev[j] + 1,
-          cur[j - 1] + 1,
-          prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
-        );
+  function isOneCharMissing(value, target) {
+    if (target.length !== value.length + 1) return false;
+    let i = 0;
+    let j = 0;
+    let skipped = false;
+    while (i < value.length && j < target.length) {
+      if (value[i] === target[j]) {
+        i++;
+        j++;
+      } else {
+        if (skipped) return false;
+        skipped = true;
+        j++;
       }
-      prev = cur;
     }
-    return prev[b.length];
+    return i === value.length;
   }
 
   function isMeaningCorrect(input, item) {
@@ -56,7 +55,7 @@
       const target = normalizeText(alt);
       if (!target) continue;
       if (value === target) return true;
-      if (target.length >= 5 && levenshtein(value, target) <= 1) return true;
+      if (isOneCharMissing(value, target)) return true;
     }
     return false;
   }
@@ -159,17 +158,22 @@
   function isReadingCorrect(input, item) {
     const raw = String(input == null ? '' : input).normalize('NFKC').trim();
     if (!raw) return false;
-    const compactHira = raw.toLowerCase().replace(/[\s・\-]/g, '');
-    if (!/[a-z]/.test(compactHira)) {
-      return readingAlternatives(item).some(alt => alt.replace(/[\s・]/g, '') === compactHira);
+
+    // Kana (hiragana/katakana) harus eksak; katakana dinormalkan ke hiragana.
+    if (!/[a-z]/i.test(raw)) {
+      const compactKana = katakanaToHiragana(raw).toLowerCase().replace(/[\s・\-]/g, '');
+      if (!compactKana) return false;
+      return readingAlternatives(item).some(alt => alt.replace(/[\s・]/g, '') === compactKana);
     }
+
+    // Romaji/Latin boleh toleran satu huruf, termasuk kata pendek.
     const typed = normalizeRomaji(raw);
     if (!typed) return false;
     return readingAlternatives(item).some(alt => {
       const expected = normalizeRomaji(hiraganaToRomaji(alt));
       if (!expected) return false;
       if (typed === expected) return true;
-      return expected.length >= 4 && levenshtein(typed, expected) <= 1;
+      return isOneCharMissing(typed, expected);
     });
   }
 

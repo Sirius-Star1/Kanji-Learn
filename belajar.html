@@ -2677,9 +2677,9 @@
         input.disabled = false;
         document.getElementById('quiz-input-submit').disabled = false;
         document.getElementById('quiz-input-label').textContent =
-          q.aspect === 'meaning' ? 'Arti (bahasa Indonesia)' : 'Bacaan (hiragana/romaji)';
+          q.aspect === 'meaning' ? 'Arti (huruf biasa)' : 'Bacaan (hiragana / katakana / romaji)';
         document.getElementById('quiz-input-hint').textContent =
-          q.aspect === 'meaning' ? 'Contoh: makan' : 'Contoh: たべる / taberu';
+          q.aspect === 'meaning' ? 'Contoh: makan (boleh kurang 1 huruf)' : 'Contoh: たべる / タベル / taberu';
         input.focus({ preventScroll: true });
       }
     }

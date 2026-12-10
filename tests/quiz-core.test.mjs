@@ -20,15 +20,34 @@ test('arti dengan garis miring menerima setiap alternatif', () => {
   assert.equal(core.isMeaningCorrect('di depan', multi), true);
 });
 
-test('arti toleran satu salah ketik hanya untuk kata panjang', () => {
-  assert.equal(core.isMeaningCorrect('makam', item), true);
+test('arti toleran satu huruf hilang, bukan huruf salah', () => {
+  assert.equal(core.isMeaningCorrect('maka', item), true);
+  assert.equal(core.isMeaningCorrect('makam', item), false);
   const pendek = { data: ['日', 'ひ', 'ニチ', 'Hari', '日曜日', 'にちようび', 'Hari Minggu', '', '', '', ''] };
+  assert.equal(core.isMeaningCorrect('har', pendek), true);
   assert.equal(core.isMeaningCorrect('haru', pendek), false);
+  assert.equal(core.isMeaningCorrect('hr', pendek), false);
 });
 
-test('bacaan menerima hiragana dan romaji', () => {
+test('bacaan menerima hiragana, katakana, dan romaji', () => {
   assert.equal(core.isReadingCorrect('たべる', item), true);
+  assert.equal(core.isReadingCorrect('タベル', item), true);
   assert.equal(core.isReadingCorrect('taberu', item), true);
+});
+
+test('bacaan kana harus eksak, tanpa toleransi salah ketik', () => {
+  assert.equal(core.isReadingCorrect('たへる', item), false);
+  assert.equal(core.isReadingCorrect('タヘル', item), false);
+});
+
+test('bacaan romaji toleran satu huruf hilang, termasuk kata pendek', () => {
+  assert.equal(core.isReadingCorrect('taber', item), true);
+  assert.equal(core.isReadingCorrect('taberux', item), false);
+  assert.equal(core.isReadingCorrect('tabe', item), false);
+  assert.equal(core.isReadingCorrect('tabori', item), false);
+  const eki = { data: ['駅', 'えき', 'エキ', 'Stasiun', '駅', 'えき', 'Stasiun', '', '', '', ''] };
+  assert.equal(core.isReadingCorrect('ek', eki), true);
+  assert.equal(core.isReadingCorrect('e', eki), false);
 });
 
 test('bacaan menerima varian romaji wajar', () => {

@@ -1,0 +1,11 @@
+# File pengembangan dan sumber mentah tidak perlu ikut deploy.
+.git
+.gitignore
+.superpowers
+docs
+tests
+tools
+gen
+README.md
+Blueprint_Kurikulum_Irodori_48_Bab.pdf
+KANJI N4 (JFT).pdf

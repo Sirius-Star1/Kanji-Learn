@@ -1,7 +1,6 @@
-// Dibangkitkan dari belajar.html pada 2026-12-10. Sumber kebenaran ada di file ini.
 (function (root) {
   const CHAPTERS_DATA = [
-      // ===================== TAHAP 1: STARTER (BAB 1 - 11) =====================
+      // STARTER (BAB 1 - 11)
       {
         ch: 1, stage: 1, title: "Salam & Perkenalan", desc: "Memperkenalkan nama, asal negara, dan status dasar.",
         kanji: [

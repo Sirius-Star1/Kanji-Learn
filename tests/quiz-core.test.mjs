@@ -17,7 +17,8 @@ test('arti dengan garis miring menerima setiap alternatif', () => {
   const multi = { data: ['前', 'まえ', 'ゼン', 'Depan / Sebelum', '名前', 'なまえ', 'Nama', '', '', '', ''] };
   assert.equal(core.isMeaningCorrect('sebelum', multi), true);
   assert.equal(core.isMeaningCorrect('depan', multi), true);
-  assert.equal(core.isMeaningCorrect('di depan', multi), true);
+  // Awalan "di" tidak pernah ditambahkan sendiri: hanya bentuk yang ada di data yang sah.
+  assert.equal(core.isMeaningCorrect('di depan', multi), false);
 });
 
 test('arti toleran satu huruf hilang, bukan huruf salah', () => {
@@ -57,11 +58,20 @@ test('bacaan menerima varian romaji wajar', () => {
   }
 });
 
-test('bacaan menerima on dan kun lain yang sah', () => {
+test('bacaan hanya menerima bacaan kata yang ditanyakan', () => {
   const hito = { data: ['人', 'ひと', 'ジン・ニン', 'Orang', '日本人', 'にほんじん', 'Orang Jepang', '', '', '', ''] };
-  assert.equal(core.isReadingCorrect('ひと', hito), true);
-  assert.equal(core.isReadingCorrect('じん', hito), true);
-  assert.equal(core.isReadingCorrect('にん', hito), true);
+  assert.equal(core.isReadingCorrect('にほんじん', hito), true);
+  assert.equal(core.isReadingCorrect('nihonjin', hito), true);
+  assert.equal(core.isReadingCorrect('ひと', hito), false);
+  assert.equal(core.isReadingCorrect('じん', hito), false);
+});
+
+test('kanji tunggal tetap menerima kun dan on yang sah', () => {
+  const ima = { data: ['今', 'いま', 'コン・キン', 'Sekarang', '今', 'いま', 'Sekarang', '', '', '', ''] };
+  assert.equal(core.isReadingCorrect('いま', ima), true);
+  assert.equal(core.isReadingCorrect('こん', ima), true);
+  assert.equal(core.isReadingCorrect('きん', ima), true);
+  assert.equal(core.isReadingCorrect('ima', ima), true);
 });
 
 test('input kosong bukan jawaban benar', () => {
@@ -220,4 +230,34 @@ test('mengacak antrean tidak menggeser soal yang sudah dijawab', () => {
   session.next();
   assert.equal(session.progress().index, 1);
   assert.equal(session.progress().commented, undefined);
+});
+
+test('arti tidak menerima tambahan awalan di secara otomatis', () => {
+  const shoku = { data: ['食', 'た(べる)', 'ショク', 'Makan', '食べる', 'たべる', 'Makan', '', '', '', ''] };
+  assert.equal(core.isMeaningCorrect('makan', shoku), true);
+  assert.equal(core.isMeaningCorrect('dimakan', shoku), false);
+  assert.equal(core.isMeaningCorrect('memakan', shoku), false);
+  const hon = { data: ['本', 'ほん', 'ホン', 'Buku / Asal', '本', 'ほん', 'Buku', '', '', '', ''] };
+  assert.equal(core.isMeaningCorrect('buku', hon), true);
+  assert.equal(core.isMeaningCorrect('asal', hon), true);
+  assert.equal(core.isMeaningCorrect('dibuku', hon), false);
+});
+
+test('opsi arti tidak pernah berisi jawaban lain yang juga benar', () => {
+  const tahun = itemOf('年', 'Tahun', 'とし');
+  const tahu = itemOf('知', 'Tahu / Mengerti', 'しる');
+  const bankTahun = [tahun, tahu, itemOf('山', 'Gunung', 'やま'), itemOf('川', 'Sungai', 'かわ'), itemOf('海', 'Laut', 'うみ')];
+  for (let i = 0; i < 12; i++) {
+    const q = core.buildQuestion(tahun, 'meaning', bankTahun, Math.random);
+    const hits = q.options.filter(option => core.isMeaningCorrect(option, tahun));
+    assert.equal(hits.length, 1, JSON.stringify(q.options));
+  }
+});
+
+test('opsi bacaan memakai bacaan kata dan menolak kun kanji majemuk', () => {
+  const hi = { data: ['日', 'ひ・か', 'ニチ・ジツ', 'Hari / Matahari', '日曜日', 'にちようび', 'Hari Minggu', '', '', '', ''] };
+  assert.equal(core.isReadingCorrect('にちようび', hi), true);
+  assert.equal(core.isReadingCorrect('ひ', hi), false);
+  assert.equal(core.isReadingCorrect('にち', hi), false);
+  assert.equal(core.isBareKanjiWord(hi), false);
 });

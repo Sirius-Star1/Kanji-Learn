@@ -241,7 +241,7 @@ kelanjutan cerita buku Irodori.
 | `ch.ch < 1 \|\| ch.ch > 45` | Nomor bab harus berurutan `1..N` tanpa lompat |
 | Kanji per bab 5-12 | Tetap 5-12 |
 | Tidak ada cek tahap | `stage` harus bilangan bulat 1-5 dan setiap tahap terisi |
-| Tidak ada cek clue | Setiap kanji ada di `radicalClues`, dan tiap entri punya `parts` ≥ 1 dan `clue` tidak kosong |
+| Tidak ada cek clue | Setiap kanji Tahap 5 ada di `radicalClues`, dan tiap entri punya `parts` ≥ 1 dan `clue` tidak kosong; bab 1-45 memakai petunjuk cadangan UI |
 | Tidak ada cek kun/on | Minimal salah satu dari `[1]`/`[2]` terisi |
 | Cek duplikat kanji | Tetap |
 
@@ -312,10 +312,11 @@ cakupan tahap 5, teka-teki bab 95 (5 kanji).
 | Furigana otomatis | Bisa salah bila kata muncul dengan bacaan berbeda di kalimat | Bagian tak dikenal dibiarkan polos; salah baca lebih buruk daripada tanpa ruby. Setiap batch diperiksa mata pada 40 baris baru |
 | Klasifikasi N5/N4 dari aplikasi referensi | Bukan daftar resmi JLPT (JLPT tidak menerbitkan sejak 2010) | Hanya dipakai sebagai saringan; 57 kanji `adv` dibuang. Dicatat di README |
 | 189 kata bentrok dengan 45 bab lama | Soal bacaan bisa mengulang kata | Diutamakan kata lain; bentrok yang tersisa diterima karena kanji berbeda |
+| 136 entri bab 1-45 tanpa `radicalClues` | Teka-teki lama memakai petunjuk cadangan dari kata Irodori | Tidak termasuk lingkup penambahan; validator menuntut clue hanya untuk Tahap 5 |
 
 ## 12. Kriteria selesai
 
-- [ ] `js/data.js` memuat 95 bab, 757 kanji unik, 757 entri `radicalClues`.
+- [ ] `js/data.js` memuat 95 bab, 757 kanji unik, 621 entri `radicalClues` (397 baru + 224 lama).
 - [ ] `node tools/validate-data.mjs` keluar `OK: 95 bab, 757 kanji unik`.
 - [ ] `node --test tests/` hijau, termasuk sapuan ±1.514 soal tanpa soal ambigu.
 - [ ] Filter tahap di peta menampilkan 5 tombol dengan rentang bab yang benar.

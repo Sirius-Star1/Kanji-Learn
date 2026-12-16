@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f7f4ec" />
-  <meta name="description" content="Alur belajar kanji JLPT N5-N4 dalam 45 bab Irodori: kartu hafalan, teka-teki arti dan bacaan, dan kuis konteks." />
-  <title>Irodori Kanji Path: alur belajar 45 bab (N5-N4)</title>
+  <meta name="description" content="Alur belajar kanji JLPT N5-N4: kartu hafalan, teka-teki arti dan bacaan, dan kuis konteks." />
+  <title>Irodori Kanji Path: alur belajar kanji N5-N4</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23244a73'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23f7f4ec' font-family='serif'%3E%E5%BD%A9%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -807,6 +807,12 @@
       font-family: var(--font-jp); font-size: 96px; line-height: 1.1;
       font-weight: 700; color: var(--indigo-deep);
     }
+    /* Kata utuh pada soal bacaan: kanji target ditandai agar jelas mana yang ditanya. */
+    .quiz-kanji-display .quiz-kanji-target {
+      font-style: normal; color: var(--shu);
+      text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px;
+    }
+    .quiz-kanji-wrap.is-word .quiz-kanji-display { font-size: 56px; letter-spacing: 0.02em; }
     .quiz-kanji-reading { margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
     .quiz-input-wrap { margin-top: 14px; }
     .quiz-input-wrap label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
@@ -819,6 +825,7 @@
     .quiz-input-hint { margin-top: 6px; font-size: 12px; color: var(--muted); min-height: 1.2em; }
     @media (max-width: 520px) {
       .quiz-kanji-display { font-size: 72px; }
+      .quiz-kanji-wrap.is-word .quiz-kanji-display { font-size: 40px; }
       .input-mode .tool-btn { padding-inline: 8px; }
     }
     .highlight {
@@ -1192,7 +1199,7 @@
             </div>
           </div>
           <div class="bar" aria-hidden="true"><span id="overall-progress-bar"></span></div>
-          <p class="resume-progress-text" id="overall-progress-text">0% (0/45 bab)</p>
+          <p class="resume-progress-text" id="overall-progress-text">0% (0/0 bab)</p>
           <button class="btn btn-primary btn-block" id="resume-btn" onclick="openChapter(1)">Mulai Bab 1</button>
           <div class="resume-links">
             <button class="link-btn" onclick="scrollToMap()">Peta bab</button>
@@ -1203,13 +1210,7 @@
       </div>
 
       <div class="toolbar">
-        <div class="segmented" id="stage-filters" role="group" aria-label="Filter tahap belajar">
-          <button class="stage-filter-btn" data-stage="all" aria-pressed="true" onclick="setStageFilter('all')">Semua <span class="count">45</span></button>
-          <button class="stage-filter-btn" data-stage="1" aria-pressed="false" onclick="setStageFilter(1)">Starter <span class="count">1-11</span></button>
-          <button class="stage-filter-btn" data-stage="2" aria-pressed="false" onclick="setStageFilter(2)">Dasar 1 <span class="count">12-23</span></button>
-          <button class="stage-filter-btn" data-stage="3" aria-pressed="false" onclick="setStageFilter(3)">Dasar 2 <span class="count">24-35</span></button>
-          <button class="stage-filter-btn" data-stage="4" aria-pressed="false" onclick="setStageFilter(4)">Pra-menengah <span class="count">36-45</span></button>
-        </div>
+        <div class="segmented" id="stage-filters" role="group" aria-label="Filter tahap belajar"></div>
         <div class="search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input type="text" inputmode="search" id="search-input" oninput="handleSearch(this.value)" onkeydown="handleSearchKey(event)"
@@ -1251,7 +1252,7 @@
       <aside class="challenge-band">
         <div>
           <p class="eyebrow">Uji hafalan lintas bab</p>
-          <p class="challenge-title">Tantangan 50 kanji acak</p>
+          <p class="challenge-title">Tantangan kanji acak</p>
           <p class="challenge-desc">Campuran teka-teki radikal dan kuis konteks dari seluruh kurikulum. Pilih cakupan tahap sebelum mulai.</p>
         </div>
         <button class="btn btn-outline" onclick="openGlobalChallengeModal()">Mulai tantangan</button>
@@ -1287,7 +1288,7 @@
 
         <div class="chapter-title-row">
           <div>
-            <p id="chapter-number-label" class="chapter-number">BAB 1 DARI 45</p>
+            <p id="chapter-number-label" class="chapter-number">BAB 1</p>
             <h2 id="chapter-title" class="chapter-title">Salam &amp; Perkenalan</h2>
             <p id="chapter-subtitle" class="chapter-sub">Pelajari kanji target, lalu jawab teka-teki arti dan bacaan untuk membuka bab berikutnya.</p>
           </div>
@@ -1478,23 +1479,19 @@
         <div class="modal-head">
           <div>
             <p class="eyebrow">Evaluasi lintas bab</p>
-            <h3 id="challenge-title">Tantangan 50 kanji acak</h3>
+            <h3 id="challenge-title">Tantangan kanji acak</h3>
           </div>
           <button type="button" class="icon-btn" onclick="closeGlobalChallengeModal()" aria-label="Tutup dialog">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
         </div>
-        <p class="modal-desc" id="challenge-modal-desc">Soal diambil dari bank kanji kurikulum Irodori. Pilih cakupan dan jenis soal, lalu mulai.</p>
+        <p class="modal-desc" id="challenge-modal-desc">Soal diambil dari bank kanji kurikulum Irodori, maksimal 50 soal per sesi. Pilih cakupan dan jenis soal, lalu mulai.</p>
 
         <div class="field">
           <label for="challenge-scope-select">Cakupan materi</label>
           <select id="challenge-scope-select" class="select">
-            <option value="all" id="challenge-scope-all">Seluruh kurikulum (Bab 1-45)</option>
+            <option value="all" id="challenge-scope-all">Seluruh kurikulum</option>
             <option value="unlocked">Hanya bab yang sudah terbuka</option>
-            <option value="stage1">Tahap 1: Starter (Bab 1-11)</option>
-            <option value="stage2">Tahap 2: Elementary 1 (Bab 12-23)</option>
-            <option value="stage3">Tahap 3: Elementary 2 (Bab 24-35)</option>
-            <option value="stage4">Tahap 4: Pre-Intermediate (Bab 36-45)</option>
           </select>
         </div>
 
@@ -1509,7 +1506,7 @@
 
         <div class="modal-actions">
           <button type="button" class="btn btn-quiet" onclick="closeGlobalChallengeModal()">Batal</button>
-          <button type="button" class="btn btn-primary" onclick="startGlobalChallenge()">Mulai 50 soal</button>
+          <button type="button" class="btn btn-primary" onclick="startGlobalChallenge()">Mulai tantangan</button>
         </div>
       </div>
     </dialog>
@@ -1545,7 +1542,7 @@
   <script src="js/quiz-core.js"></script>
   <script>
     // =========================================================================
-    // DATA KURIKULUM TERPADU: 45 BAB IRODORI (4 TAHAP • KANJI N5-N4)
+    // DATA KURIKULUM TERPADU: BAB IRODORI + TAHAP PENGAYAAN N5-N4
     // Format kompak per Kanji:
     // [kanji, kun, on, arti, kataIrodori, bacaKata, artiKata, kalimatJp, furiganaJp, artiKalimat, petunjukRadikal]
     // =========================================================================
@@ -1553,26 +1550,50 @@
       1: {
         id: 1,
         name: "Tahap 1: Starter / Pemula",
-        subtitle: "Dasar kehidupan sehari-hari di Jepang (Bab 1-11)",
+        short: "Starter",
+        subtitleBase: "Dasar kehidupan sehari-hari di Jepang",
       },
       2: {
         id: 2,
         name: "Tahap 2: Elementary 1 / Dasar 1",
-        subtitle: "Interaksi sosial, pekerjaan, makanan & aturan (Bab 12-23)",
+        short: "Dasar 1",
+        subtitleBase: "Interaksi sosial, pekerjaan, makanan & aturan",
       },
       3: {
         id: 3,
         name: "Tahap 3: Elementary 2 / Dasar 2",
-        subtitle: "Layanan publik, tempat tinggal, konsultasi & pengalaman (Bab 24-35)",
+        short: "Dasar 2",
+        subtitleBase: "Layanan publik, tempat tinggal, konsultasi & pengalaman",
       },
       4: {
         id: 4,
         name: "Tahap 4: Pre-Intermediate / Pra-Menengah",
-        subtitle: "Lintas budaya, masyarakat, teknologi & tantangan akhir N4 (Bab 36-45)",
+        short: "Pra-menengah",
+        subtitleBase: "Lintas budaya, masyarakat, teknologi & tantangan akhir N4",
+      },
+      5: {
+        id: 5,
+        name: "Tahap 5: Inti N5-N4",
+        short: "Inti N5-N4",
+        subtitleBase: "Kanji dasar N5-N4 yang belum tercakup jalur Irodori",
       }
     };
 
     const CHAPTERS_DATA = window.KURIKULUM.chapters;
+
+    const STAGE_IDS = Object.keys(STAGES_META).map(Number);
+
+    /** Rentang bab milik satu tahap, dihitung dari data, mis. "Bab 46-95". */
+    function stageRangeLabel(stageId) {
+      const nums = CHAPTERS_DATA.filter(c => c.stage === stageId).map(c => c.ch);
+      if (!nums.length) return '';
+      return `Bab ${nums[0]}-${nums[nums.length - 1]}`;
+    }
+
+    Object.values(STAGES_META).forEach(meta => {
+      const range = stageRangeLabel(meta.id);
+      meta.subtitle = range ? `${meta.subtitleBase} (${range})` : meta.subtitleBase;
+    });
 
     // =========================================================================
     // MANAJEMEN PROGRES (LOCALSTORAGE)
@@ -1617,7 +1638,7 @@
       return window.QuizCore.getChapterStatus(userProgress, chNum, CHAPTERS_DATA);
     }
 
-    const STAGE_SHORT = { 1: 'Starter', 2: 'Elementary 1', 3: 'Elementary 2', 4: 'Pre-Intermediate' };
+    const STAGE_SHORT = Object.fromEntries(STAGE_IDS.map(id => [id, STAGES_META[id].short]));
     const TAB_ROUTES = { flashcard: 'hafalan', riddle: 'teka-teki', context: 'konteks' };
     const ROUTE_TABS = { hafalan: 'flashcard', 'teka-teki': 'riddle', konteks: 'context' };
     const KANJI_TOTAL = CHAPTERS_DATA.reduce((sum, c) => sum + c.kanji.length, 0);
@@ -1670,7 +1691,7 @@
 
       grid.innerHTML = '';
 
-      [1, 2, 3, 4].forEach(stageId => {
+      STAGE_IDS.forEach(stageId => {
         const meta = STAGES_META[stageId];
         const stageChapters = CHAPTERS_DATA.filter(c => c.stage === stageId);
         let stageLearned = 0;
@@ -1747,9 +1768,43 @@
       document.getElementById('hero-fact-kanji').textContent = totalK;
       document.getElementById('hero-fact-chapters').textContent = totalCh;
       document.getElementById('kanji-progress-title').textContent = `Progres ${totalK} kanji`;
-      document.getElementById('challenge-modal-desc').textContent = `Soal diambil dari bank ${totalK} kanji kurikulum Irodori. Pilih cakupan dan jenis soal, lalu mulai.`;
-      document.getElementById('challenge-scope-all').textContent = `Seluruh kurikulum (Bab 1-${totalCh}, ${totalK} kanji)`;
+      document.getElementById('challenge-modal-desc').textContent = `Soal diambil dari bank ${totalK} kanji kurikulum Irodori, maksimal 50 soal per sesi. Pilih cakupan dan jenis soal, lalu mulai.`;
       document.getElementById('footer-stats').textContent = `${totalCh} bab · ${totalK} kanji N5-N4 · progres tersimpan lokal`;
+      renderStageFilters();
+      renderChallengeScopeOptions();
+    }
+
+    function renderStageFilters() {
+      const host = document.getElementById('stage-filters');
+      const make = (stage, label, count) => `
+        <button class="stage-filter-btn" data-stage="${stage}" aria-pressed="${String(String(currentStageFilter) === String(stage))}" onclick="setStageFilter(${typeof stage === 'number' ? stage : `'${stage}'`})">${label} <span class="count">${count}</span></button>`;
+      const buttons = [make('all', 'Semua', CHAPTERS_DATA.length)];
+      STAGE_IDS.forEach(id => {
+        const chapters = CHAPTERS_DATA.filter(c => c.stage === id);
+        if (!chapters.length) return;
+        const first = chapters[0].ch;
+        const last = chapters[chapters.length - 1].ch;
+        buttons.push(make(id, STAGES_META[id].short, first === last ? String(first) : `${first}-${last}`));
+      });
+      host.innerHTML = buttons.join('');
+    }
+
+    function renderChallengeScopeOptions() {
+      const select = document.getElementById('challenge-scope-select');
+      const keep = select.value;
+      const options = [
+        `<option value="all" id="challenge-scope-all">Seluruh kurikulum (Bab 1-${CHAPTERS_DATA.length})</option>`,
+        '<option value="unlocked">Hanya bab yang sudah terbuka</option>',
+      ];
+      STAGE_IDS.forEach(id => {
+        const range = stageRangeLabel(id);
+        if (!range) return;
+        const total = CHAPTERS_DATA.filter(c => c.stage === id).reduce((sum, c) => sum + c.kanji.length, 0);
+        options.push(`<option value="stage${id}">${STAGES_META[id].name} · ${range}, ${total} kanji</option>`);
+      });
+      select.innerHTML = options.join('');
+      if ([...select.options].some(o => o.value === keep)) select.value = keep;
+      document.getElementById('challenge-scope-all').textContent = `Seluruh kurikulum (Bab 1-${CHAPTERS_DATA.length}, ${window.QuizCore.getGlobalStats(userProgress, CHAPTERS_DATA).totalKanji} kanji)`;
     }
 
     function updateGlobalStatsUI() {
@@ -1863,7 +1918,7 @@
     }
 
     // =========================================================================
-    // NAVIGASI LAYAR & PETA ALUR 45 BAB
+    // NAVIGASI LAYAR & PETA ALUR BAB
     // =========================================================================
     function showRoadmap(opts = {}) {
       document.getElementById('roadmap-screen').classList.remove('hidden');
@@ -1997,7 +2052,7 @@
       const container = document.getElementById('roadmap-container');
       container.innerHTML = '';
 
-      const stagesToShow = currentStageFilter === 'all' ? [1, 2, 3, 4] : [Number(currentStageFilter)];
+      const stagesToShow = currentStageFilter === 'all' ? STAGE_IDS : [Number(currentStageFilter)];
       let totalMatched = 0;
 
       document.getElementById('search-clear').classList.toggle('hidden', !currentSearchQuery);
@@ -2104,7 +2159,7 @@
         if (currentSearchQuery) {
           metaEl.textContent = `${totalMatched} hasil untuk "${currentSearchQuery}"`;
         } else if (currentStageFilter === 'all') {
-          metaEl.textContent = `${totalMatched} bab dalam 4 tahap`;
+          metaEl.textContent = `${totalMatched} bab dalam ${STAGE_IDS.length} tahap`;
         } else {
           metaEl.textContent = `${totalMatched} bab di ${STAGES_META[Number(currentStageFilter)].name}`;
         }
@@ -2146,7 +2201,7 @@
 
     function switchChapter(delta) {
       const target = activeChapterNum + delta;
-      if (target < 1 || target > 45) return;
+      if (target < 1 || target > CHAPTERS_DATA.length) return;
       const st = getChapterStatus(target);
       if (!st.isUnlocked) return;
       openChapter(target);
@@ -2302,57 +2357,25 @@
       btn.setAttribute('aria-pressed', String(showRomaji));
     }
 
+    // Satu implementasi konversi romaji dipakai bersama inti kuis.
     function hiraganaToRomaji(src) {
-      const map = {
-        'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho',
-        'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
-        'ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo',
-        'りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo',
-        'じゃ':'ja','じゅ':'ju','じょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo',
-        'ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo',
-        'あ':'a','い':'i','う':'u','え':'e','お':'o',
-        'か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
-        'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
-        'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
-        'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
-        'は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
-        'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
-        'や':'ya','ゆ':'yu','よ':'yo',
-        'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
-        'わ':'wa','を':'o','ん':'n',
-        'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
-        'ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo',
-        'だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
-        'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
-        'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
-        'ー':'-'
-      };
-      let out = '';
-      let i = 0;
-      while (i < src.length) {
-        if (src[i] === 'っ' && i + 1 < src.length) {
-          const nextTwo = src.slice(i + 1, i + 3);
-          const nextOne = src[i + 1];
-          const rom = map[nextTwo] || map[nextOne] || '';
-          if (rom) out += rom[0];
-          i++;
-          continue;
+      return window.QuizCore.hiraganaToRomaji(src);
+    }
+
+    // Kata utuh dengan kanji target ditandai; dipakai soal bacaan.
+    function buildWordMarkup(word, targetKanji) {
+      const frag = document.createDocumentFragment();
+      for (const ch of String(word || '')) {
+        if (ch === targetKanji) {
+          const mark = document.createElement('em');
+          mark.className = 'quiz-kanji-target';
+          mark.textContent = ch;
+          frag.appendChild(mark);
+        } else {
+          frag.appendChild(document.createTextNode(ch));
         }
-        const pair = src.slice(i, i + 2);
-        if (map[pair]) {
-          out += map[pair];
-          i += 2;
-          continue;
-        }
-        const single = src[i];
-        if (map[single]) {
-          out += map[single];
-        } else if (!/[０-９0-9]/.test(single)) {
-          out += single;
-        }
-        i++;
       }
-      return out.replace(/^([0-9０-９]+)/, '');
+      return frag;
     }
 
     function jpTag(kanjiOrText, hira, romaji) {
@@ -2383,19 +2406,13 @@
       };
     }
 
-    // Sembunyikan furigana (<rt>) tetapi tetap tampilkan kanji dasarnya
-    function stripFurigana(html) {
-      return html.replace(/<rt>.*?<\/rt>/g, '');
-    }
-
     function buildContextQuestion(item) {
       const [kanji, kun, on, arti, kata, bacaKata, artiKata, kalimatJp, furiganaJp, artiKalimat] = item.data;
       const rInfo = getJapaneseRiddleInfo(item.data);
 
-      // Ambil 3 pengecoh cara baca hiragana dari kata Irodori lain
-      const distractors = shuffleArr(
-        ALL_KANJI_ITEMS.filter(x => x.data[5] !== bacaKata)
-      ).slice(0, 3).map(x => x.data[5]);
+      // Pengecoh cara baca hiragana dari kata Irodori lain, unik dan tidak sah
+      // sebagai jawaban untuk kata ini.
+      const distractors = window.QuizCore.readingDistractors(item, ALL_KANJI_ITEMS, Math.random, 3);
 
       const options = shuffleArr([bacaKata, ...distractors]);
       return {
@@ -2479,6 +2496,50 @@
       });
     }
 
+    function challengeDescribe(questions) {
+      const meaning = questions.filter(q => q.kind === 'kanji' && q.aspect === 'meaning').length;
+      const reading = questions.filter(q => q.kind === 'kanji' && q.aspect === 'reading').length;
+      const context = questions.filter(q => q.kind === 'context').length;
+      const parts = [];
+      if (meaning) parts.push(`${meaning} tebak arti`);
+      if (reading) parts.push(`${reading} tebak bacaan`);
+      if (context) parts.push(`${context} konteks kalimat`);
+      return `${questions.length} soal acak: ${parts.join(', ')}.`;
+    }
+
+    // Soal tantangan: jumlah mengikuti isi pool, tanpa kanji yang diulang.
+    function buildChallengeQuestions(pool, type, limit) {
+      const riddles = shuffleArr(pool);
+      const contexts = shuffleArr(pool.filter(it => it.data[7] && it.data[8] && it.data[9]));
+
+      const makeRiddles = items => items.map((it, idx) =>
+        window.QuizCore.buildQuestion(it, idx % 2 === 0 ? 'meaning' : 'reading', ALL_KANJI_ITEMS)
+      );
+
+      let questions;
+      if (type === 'context' && contexts.length > 0) {
+        questions = contexts.slice(0, limit).map(buildContextQuestion);
+      } else if (type === 'context') {
+        // Tidak ada kalimat pada cakupan ini: tetap jalankan tantangan kanji.
+        questions = makeRiddles(riddles.slice(0, limit));
+      } else if (type === 'riddle') {
+        questions = makeRiddles(riddles.slice(0, limit));
+      } else {
+        const contextCount = Math.min(contexts.length, Math.floor(limit / 3));
+        const riddleCount = Math.min(riddles.length, limit - contextCount);
+        questions = [
+          ...makeRiddles(riddles.slice(0, riddleCount)),
+          ...contexts.slice(0, contextCount).map(buildContextQuestion)
+        ];
+        if (questions.length < limit) {
+          const spare = riddles.slice(riddleCount, riddleCount + (limit - questions.length));
+          questions.push(...makeRiddles(spare));
+        }
+      }
+
+      return shuffleArr(questions);
+    }
+
     function startGlobalChallenge() {
       const scope = document.getElementById('challenge-scope-select').value;
       closeGlobalChallengeModal();
@@ -2486,32 +2547,14 @@
       let pool = ALL_KANJI_ITEMS;
       if (scope === 'unlocked') {
         pool = ALL_KANJI_ITEMS.filter(it => getChapterStatus(it.ch).isUnlocked);
-      } else if (scope === 'stage1') {
-        pool = ALL_KANJI_ITEMS.filter(it => it.stage === 1);
-      } else if (scope === 'stage2') {
-        pool = ALL_KANJI_ITEMS.filter(it => it.stage === 2);
-      } else if (scope === 'stage3') {
-        pool = ALL_KANJI_ITEMS.filter(it => it.stage === 3);
-      } else if (scope === 'stage4') {
-        pool = ALL_KANJI_ITEMS.filter(it => it.stage === 4);
+      } else if (scope.startsWith('stage')) {
+        const stage = Number(scope.slice(5));
+        pool = ALL_KANJI_ITEMS.filter(it => it.stage === stage);
       }
 
       if (pool.length === 0) pool = ALL_KANJI_ITEMS;
 
-      // Ambil hingga 50 soal acak (jika pool < 50, ambil semua yang tersedia lalu lengkapi variasi mode)
-      let selectedItems = shuffleArr(pool);
-      if (selectedItems.length >= 50) {
-        selectedItems = selectedItems.slice(0, 50);
-      } else {
-        while (selectedItems.length < Math.min(50, pool.length * 2)) {
-          selectedItems = selectedItems.concat(shuffleArr(pool));
-        }
-        selectedItems = selectedItems.slice(0, Math.min(50, pool.length * 2));
-      }
-
-      const questions = selectedItems.map((it, idx) =>
-        window.QuizCore.buildQuestion(it, idx % 2 === 0 ? 'meaning' : 'reading', ALL_KANJI_ITEMS)
-      );
+      const questions = buildChallengeQuestions(pool, selectedChallengeType, 50);
 
       quizSession = window.QuizCore.createQuizSession({ questions });
       quizState = {
@@ -2536,10 +2579,10 @@
 
       document.getElementById('chapter-stage-badge').textContent = 'Tantangan global';
       document.getElementById('chapter-stage-badge').className = 'chip';
-      document.getElementById('chapter-stars-badge').textContent = `${quizSession.progress().total} soal`;
+      document.getElementById('chapter-stars-badge').textContent = `${questions.length} soal`;
       document.getElementById('chapter-number-label').textContent = 'EVALUASI LINTAS BAB IRODORI';
       document.getElementById('chapter-title').textContent = 'Tantangan Kanji Acak N5-N4';
-      document.getElementById('chapter-subtitle').textContent = '50 soal acak: tebak arti dan bacaan kanji yang ditampilkan.';
+      document.getElementById('chapter-subtitle').textContent = challengeDescribe(questions);
 
       document.getElementById('tab-panel-flashcard').classList.add('hidden');
       document.getElementById('tab-panel-quiz').classList.remove('hidden');
@@ -2565,8 +2608,11 @@
 
       const pill = document.getElementById('quiz-mode-pill');
       const isKanji = Boolean(q && q.kind === 'kanji');
-      if (quizState.isGlobalChallenge || isKanji) {
-        pill.textContent = quizState.isGlobalChallenge ? 'Tantangan kanji acak' : 'Teka-teki kanji';
+      if (quizState.isGlobalChallenge) {
+        pill.textContent = isKanji ? 'Tantangan · teka-teki' : 'Tantangan · konteks';
+        pill.setAttribute('data-mode', isKanji ? 'riddle' : 'context');
+      } else if (isKanji) {
+        pill.textContent = 'Teka-teki kanji';
         pill.setAttribute('data-mode', 'riddle');
       } else {
         pill.textContent = 'Konteks Irodori';
@@ -2619,7 +2665,19 @@
 
       if (isKanji) {
         kanjiWrap.classList.remove('hidden');
-        document.getElementById('quiz-kanji-display').textContent = q.item.data[0];
+        const display = document.getElementById('quiz-kanji-display');
+        const [kanjiTarget, , , , kata] = q.item.data;
+        if (q.aspect === 'reading') {
+          // Soal bacaan menampilkan kata utuh dengan kanji target ditandai, supaya
+          // yang ditanyakan memang bacaan kata itu (bukan bacaan kanji lain).
+          display.replaceChildren(buildWordMarkup(kata, kanjiTarget));
+          display.setAttribute('aria-label', kata);
+          kanjiWrap.classList.add('is-word');
+        } else {
+          display.replaceChildren(document.createTextNode(kanjiTarget));
+          display.setAttribute('aria-label', kanjiTarget);
+          kanjiWrap.classList.remove('is-word');
+        }
         const readingEl = document.getElementById('quiz-kanji-reading');
         readingEl.textContent = '';
         readingEl.classList.add('hidden');
@@ -2630,7 +2688,7 @@
         document.getElementById('quiz-translation-text').classList.add('hidden');
         document.getElementById('quiz-prompt').textContent = q.aspect === 'meaning'
           ? 'Kanji ini artinya apa?'
-          : 'Bagaimana cara membaca kanji ini?';
+          : 'Bagaimana cara membaca kata ini?';
       } else {
         kanjiWrap.classList.add('hidden');
         document.getElementById('quiz-audio-btn').disabled = false;
@@ -2679,7 +2737,9 @@
         document.getElementById('quiz-input-label').textContent =
           q.aspect === 'meaning' ? 'Arti (huruf biasa)' : 'Bacaan (hiragana / katakana / romaji)';
         document.getElementById('quiz-input-hint').textContent =
-          q.aspect === 'meaning' ? 'Contoh: makan (boleh kurang 1 huruf)' : 'Contoh: たべる / タベル / taberu';
+          q.aspect === 'meaning'
+            ? 'Tulis arti kanji ini dalam bahasa Indonesia. Kurang 1 huruf masih diterima.'
+            : 'Tulis bacaan kata di atas: hiragana, katakana, atau romaji.';
         input.focus({ preventScroll: true });
       }
     }
@@ -2772,7 +2832,7 @@
         audioBtn.setAttribute('aria-label', `Dengar pelafalan ${kata || bacaKata}`);
 
         document.getElementById('quiz-exp-reading').textContent =
-          `${kanji} · ${bacaKata} (${rInfo.romaji}) · Kun: ${kun || '-'} / On: ${on || '-'}`;
+          `${kata}（${bacaKata} / ${rInfo.romaji}）· Kanji ${kanji} · Kun: ${kun || '-'} / On: ${on || '-'}`;
         document.getElementById('quiz-exp-meaning').textContent =
           `${arti} · ${kata}（${bacaKata}）· ${artiKata}`;
         document.getElementById('quiz-exp-detail').innerHTML = rInfo.jpClue;
@@ -2873,7 +2933,12 @@
       const heading = document.getElementById('quiz-result-heading');
       const msg = document.getElementById('res-feedback-msg');
 
-      if (passed) {
+      if (quizState.isRetryWrong) {
+        stamp.textContent = '復習';
+        stamp.setAttribute('data-state', 'pass');
+        heading.textContent = 'Latihan ulang selesai';
+        msg.textContent = `${score}/${total} benar. Latihan ulang soal yang keliru tidak mengubah progres bab; ulangi kuis penuh untuk menambah bintang.`;
+      } else if (passed) {
         stamp.textContent = '合格';
         stamp.setAttribute('data-state', 'pass');
         heading.textContent = quizState.isGlobalChallenge ? 'Tantangan selesai' : 'Lulus kuis';
@@ -2897,6 +2962,8 @@
 
       if (quizState.isGlobalChallenge) {
         nextStepBtn.textContent = `Kembali ke peta ${CHAPTERS_DATA.length} bab →`;
+      } else if (quizState.isRetryWrong) {
+        nextStepBtn.textContent = 'Ulangi kuis penuh →';
       } else if (!passed) {
         nextStepBtn.textContent = 'Ulangi bagian ini →';
       } else if (nextChapterOpen) {
@@ -2955,6 +3022,8 @@
     function handleResultPrimaryNext() {
       if (quizState.isGlobalChallenge) {
         navigateTo('roadmap');
+      } else if (quizState.isRetryWrong) {
+        restartActiveQuiz();
       } else if (!quizState.lastPassed) {
         restartActiveQuiz();
       } else if (activeChapterNum < CHAPTERS_DATA.length && getChapterStatus(activeChapterNum + 1).isUnlocked) {
@@ -3071,3 +3140,4 @@
 </script>
 </body>
 </html>
+

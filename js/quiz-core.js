@@ -15,19 +15,29 @@
     return [...new Set(list.filter(Boolean))];
   }
 
+  /**
+   * Arti kanji yang sah sebagai jawaban. Hanya dari kolom arti kanji (data[3]);
+   * arti kata Irodori (data[6]) milik kata, bukan milik kanji, sehingga tidak
+   * ikut diterima di soal arti kanji. Mode tulis dan pilihan ganda memakai
+   * daftar yang sama supaya penilaiannya konsisten.
+   */
   function meaningAlternatives(item) {
-    const raw = [item && item.data ? item.data[3] : '', item && item.data ? item.data[6] : ''];
+    const text = String((item && item.data && item.data[3]) || '');
     const out = [];
-    for (const text of raw) {
-      for (const part of String(text || '').split(/[\/／,、]/)) {
-        const value = part.trim();
-        if (!value) continue;
-        out.push(value);
-        if (/^di\s+/i.test(value)) out.push(value.replace(/^di\s+/i, ''));
-        else out.push(`di ${value}`);
-      }
+    for (const part of text.split(/[\/／,、]/)) {
+      const value = part.trim();
+      if (value) out.push(value);
     }
     return unique(out);
+  }
+
+  /** Arti yang ditampilkan pada tombol/soal: segmen pertama sebelum garis miring. */
+  function primaryMeaning(item) {
+    const parts = String((item && item.data && item.data[3]) || '')
+      .split(/[\/／,、]/)
+      .map(part => part.trim())
+      .filter(Boolean);
+    return parts[0] || '';
   }
 
   function isOneCharMissing(value, target) {
@@ -139,10 +149,22 @@
     return s;
   }
 
+  /** Kata Irodori yang dipakai sebagai soal berupa kanji tunggal itu sendiri. */
+  function isBareKanjiWord(item) {
+    if (!item || !item.data) return false;
+    const word = String(item.data[4] || '').trim();
+    const kanji = String(item.data[0] || '').trim();
+    return Boolean(word) && word === kanji;
+  }
+
   function readingAlternatives(item) {
     if (!item || !item.data) return [];
+    const sources = [item.data[5]];
+    // Hanya kata berupa kanji tunggal yang bacaan kanjinya sah sebagai jawaban;
+    // untuk kata majemuk (日曜日, 誕生日) jawabannya tetap bacaan kata tersebut.
+    if (isBareKanjiWord(item)) sources.push(item.data[1], item.data[2]);
     const out = [];
-    for (const raw of [item.data[5], item.data[1], item.data[2]]) {
+    for (const raw of sources) {
       const text = String(raw || '');
       for (const part of text.split('・')) {
         const cleaned = katakanaToHiragana(part)
@@ -188,22 +210,62 @@
     return out;
   }
 
+  function moraLength(value) {
+    return [...String(value || '').replace(/[\s']/g, '')].length;
+  }
+
+  /**
+   * Pengecoh arti. Setiap kandidat diuji langsung dengan penilai jawaban, jadi
+   * opsi yang bisa diterima (termasuk karena toleransi satu huruf) tidak pernah
+   * muncul sebagai pengecoh.
+   */
+  function meaningDistractors(item, allItems, rng, count) {
+    const used = new Set([primaryMeaning(item)]);
+    const pool = [];
+    for (const other of shuffle((allItems || []).filter(x => x !== item), rng)) {
+      const label = primaryMeaning(other);
+      if (!label || used.has(label)) continue;
+      if (isMeaningCorrect(label, item)) continue;
+      used.add(label);
+      pool.push(label);
+      if (pool.length >= count) break;
+    }
+    return pool;
+  }
+
+  /** Pengecoh bacaan: diutamakan yang jumlah moranya mirip agar panjang kata tidak jadi petunjuk. */
+  function readingDistractors(item, allItems, rng, count) {
+    const answer = String((item.data && item.data[5]) || '').trim();
+    const answerMora = moraLength(answer);
+    const seen = new Set([answer.replace(/[\s・]/g, '')]);
+    const scored = [];
+
+    for (const other of shuffle((allItems || []).filter(x => x !== item), rng)) {
+      const value = String((other.data && other.data[5]) || '').trim();
+      const key = value.replace(/[\s・]/g, '');
+      if (!value || seen.has(key)) continue;
+      if (isReadingCorrect(value, item)) continue;
+      seen.add(key);
+      scored.push({ value, gap: Math.abs(moraLength(value) - answerMora) });
+    }
+
+    scored.sort((a, b) => a.gap - b.gap);
+    return scored.slice(0, count).map(entry => entry.value);
+  }
+
   function buildQuestion(item, aspect, allItems, rng = Math.random) {
     const reading = aspect === 'reading';
-    const answerValue = reading ? item.data[5] : item.data[3];
-    const pool = [];
-    const used = new Set([answerValue]);
-    const candidates = shuffle(
-      (allItems || []).filter(other => other !== item),
-      rng
-    );
-    for (const other of candidates) {
-      if (pool.length >= 3) break;
-      const value = reading ? other.data[5] : other.data[3];
-      if (!value || used.has(value)) continue;
-      used.add(value);
-      pool.push(value);
+    let answerValue;
+    let pool;
+
+    if (reading) {
+      answerValue = String((item.data && item.data[5]) || '').trim();
+      pool = readingDistractors(item, allItems, rng, 3);
+    } else {
+      answerValue = primaryMeaning(item);
+      pool = meaningDistractors(item, allItems, rng, 3);
     }
+
     const options = shuffle([answerValue, ...pool], rng);
     return {
       aspect,
@@ -423,8 +485,11 @@
   const API = {
     normalizeText,
     meaningAlternatives,
+    primaryMeaning,
     isMeaningCorrect,
     readingAlternatives,
+    readingDistractors,
+    isBareKanjiWord,
     isReadingCorrect,
     hiraganaToRomaji,
     katakanaToHiragana,

@@ -1,10 +1,13 @@
+<<<<<<< HEAD
 // Sumber kebenaran kurikulum. Bab 1-45 ditulis tangan dari materi Irodori;
 // bab 46-95 memakai bacaan kanji dari KANJIDIC2 (EDRDG, CC BY-SA 4.0) dan
 // kata/kalimat dari bank kosakata proyek referensi, dengan arti serta petunjuk
 // radikal yang ditulis untuk aplikasi ini.
+=======
+>>>>>>> 9af15df73f3da842e241b815cb333b8249d3b998
 (function (root) {
   const CHAPTERS_DATA = [
-      // ===================== TAHAP 1: STARTER (BAB 1 - 11) =====================
+      // STARTER (BAB 1 - 11)
       {
         ch: 1, stage: 1, title: "Salam & Perkenalan", desc: "Memperkenalkan nama, asal negara, dan status dasar.",
         kanji: [
